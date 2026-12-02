@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Literata, UnifrakturMaguntia } from "next/font/google";
 import "./globals.css";
 import "./fonts.scss";
+import CornerCompanion from "@/components/CornerCompanion"; // 1. Import it here
 
 const literata = Literata({
   subsets: ["latin"],
@@ -30,7 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`h-full antialiased ${literata.variable} ${unifrakturMaguntia.variable}`}
     >
-      <body className="min-h-full flex flex-col literata-400">{children}</body>
+      <body className="min-h-full flex flex-col literata-400">
+        {children}
+        <CornerCompanion /> {/* 2. Add it right after {children} */}
+      </body>
     </html>
   );
 }
